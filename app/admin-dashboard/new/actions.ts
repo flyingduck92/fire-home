@@ -36,7 +36,7 @@ export async function saveNewProperty(data: ISaveNewProperty) {
   }
 
   const savedProperty = await firestore.collection("properties").add({
-    ...validatedProperty,
+    ...validatedProperty.data,
     createdAt: new Date(),
     updatedAt: new Date()
   })

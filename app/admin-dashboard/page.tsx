@@ -5,7 +5,7 @@ import { PlusCircleIcon } from 'lucide-react'
 import Link from 'next/link'
 
 export default async function AdminDashboard() {
-  const data = await getProperties()
+  const { data } = await getProperties()
   console.log({ data })
 
   return (
