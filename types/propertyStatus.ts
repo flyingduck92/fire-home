@@ -1,0 +1,1 @@
+export type propertyStatus = "draft" | "for-sale" | "withdrawn" | "sold"

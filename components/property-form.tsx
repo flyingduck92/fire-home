@@ -37,8 +37,8 @@ export default function PropertyForm({ handleSubmitAction, submitButtonLabel }: 
       city: "",
       postcode: "",
       price: 0,
-      bedroom: 0,
-      bathroom: 0,
+      bedrooms: 0,
+      bathrooms: 0,
       status: "draft",
       description: "",
     }
@@ -168,7 +168,7 @@ export default function PropertyForm({ handleSubmitAction, submitButtonLabel }: 
             )}
           />
           <Controller
-            name="bedroom"
+            name="bedrooms"
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
@@ -186,7 +186,7 @@ export default function PropertyForm({ handleSubmitAction, submitButtonLabel }: 
             )}
           />
           <Controller
-            name="bathroom"
+            name="bathrooms"
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
