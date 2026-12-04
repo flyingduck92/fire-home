@@ -18,7 +18,8 @@ import {
   FieldGroup,
   FieldDescription,
   FieldError,
-  FieldLabel
+  FieldLabel,
+  FieldSet
 } from '@/components/ui/field'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from './ui/select'
 
@@ -43,9 +44,11 @@ export default function PropertyForm({ handleSubmitAction, submitButtonLabel }: 
     }
   })
 
+  const { isSubmitting } = form.formState
+
   return (
     <form id="property-form" onSubmit={form.handleSubmit(handleSubmitAction)}>
-      <div className='grid grid-cols-2 gap-4'>
+      <FieldSet disabled={isSubmitting} className='grid grid-cols-1 md:grid-cols-2 gap-4'>
         <FieldGroup className='gap-4'>
           <Controller
             name="status"
@@ -232,8 +235,12 @@ export default function PropertyForm({ handleSubmitAction, submitButtonLabel }: 
             )}
           />
         </FieldGroup>
-      </div>
-      <Button type="submit" className="max-w-md mx-auto mt-2 w-full flex gap-2">
+
+      </FieldSet>
+      <Button
+        disabled={isSubmitting}
+        type="submit"
+        className="max-w-md mx-auto mt-2 w-full flex gap-2">
         {submitButtonLabel}
       </Button>
     </form>

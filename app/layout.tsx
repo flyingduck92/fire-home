@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils"
 import { AuthContextProvider } from '@/context/auth'
 import AuthButtons from '@/components/auth-buttons'
 import { HomeIcon } from 'lucide-react'
+import { Toaster } from '@/components/ui/sonner'
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </ul>
           </nav>
           {children}
+          <Toaster richColors closeButton />
         </AuthContextProvider>
       </body>
     </html>
