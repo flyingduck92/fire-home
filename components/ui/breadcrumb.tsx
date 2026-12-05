@@ -41,7 +41,6 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
     />
   )
 }
-Breadcrumbs.displayName = "Breadcrumbs"
 
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (

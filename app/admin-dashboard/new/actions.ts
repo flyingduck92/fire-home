@@ -1,19 +1,10 @@
 "use server"
 
 import { auth, firestore } from '@/firebase/server'
+import { Property } from '@/types/property'
 import { propertyDataSchema } from '@/validation/propertySchema'
 
-type ISaveNewProperty = {
-  address1: string
-  address2?: string | undefined
-  city: string
-  postcode: string
-  price: number
-  description: string
-  bedrooms: number
-  bathrooms: number
-  status: "draft" | "for-sale" | "withdrawn" | "sold"
-}
+type ISaveNewProperty = Omit<Property, "id">
 
 export async function saveNewProperty(data: ISaveNewProperty, token: string) {
   const verifiedToken = await auth.verifyIdToken(token)
