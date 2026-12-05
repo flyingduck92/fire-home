@@ -1,13 +1,20 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
+import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { getProperties } from '@/data/properties'
+import { getPageNumbers } from '@/firebase/server'
 
-export default async function PropertiesTable() {
+export default async function PropertiesTable({ page = 1 }: { page?: number }) {
+  const currentPage = page
   const { data, totalPages } = await getProperties({
     pagination: {
+      page: currentPage,
       pageSize: 2
     }
   })
-  console.log({ data, totalPages })
+
+  const visiblePages = await getPageNumbers(currentPage, totalPages)
+  const showLeadingEllipsis = currentPage > 2 && visiblePages[0] > 1
+  const showTrailingEllipsis = visiblePages[visiblePages.length - 1] < totalPages
 
   return (
     <>
@@ -42,6 +49,50 @@ export default async function PropertiesTable() {
               )
             })}
           </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={4} className="text-center">
+
+                <Pagination>
+                  <PaginationContent>
+                    {currentPage > 1 && (
+                      <PaginationItem>
+                        <PaginationPrevious href={`/admin-dashboard?page=${currentPage - 1}`} />
+                      </PaginationItem>
+                    )}
+                    {showLeadingEllipsis && (
+                      <PaginationItem>
+                        <PaginationEllipsis />
+                      </PaginationItem>
+                    )}
+
+                    {visiblePages.map((pageNumber) => (
+                      <PaginationItem key={pageNumber}>
+                        <PaginationLink
+                          href={`/admin-dashboard?page=${pageNumber}`}
+                          isActive={pageNumber === currentPage}
+                        >
+                          {pageNumber}
+                        </PaginationLink>
+                      </PaginationItem>
+                    ))}
+
+                    {showTrailingEllipsis && (
+                      <PaginationItem>
+                        <PaginationEllipsis />
+                      </PaginationItem>
+                    )}
+                    {currentPage < totalPages && (
+                      <PaginationItem>
+                        <PaginationNext href={`/admin-dashboard?page=${currentPage + 1}`} />
+                      </PaginationItem>
+                    )}
+                  </PaginationContent>
+                </Pagination>
+
+              </TableCell>
+            </TableRow>
+          </TableFooter>
         </Table>
       )}
     </>
