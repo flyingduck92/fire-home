@@ -10,15 +10,12 @@ type ISaveNewProperty = {
   postcode: string
   price: number
   description: string
-  bedroom: number
-  bathroom: number
+  bedrooms: number
+  bathrooms: number
   status: "draft" | "for-sale" | "withdrawn" | "sold"
-  token: string
 }
 
-export async function saveNewProperty(data: ISaveNewProperty) {
-  const { token, ...propertyFormSubmit } = data
-
+export async function saveNewProperty(data: ISaveNewProperty, token: string) {
   const verifiedToken = await auth.verifyIdToken(token)
   if (!verifiedToken.admin) {
     return {
@@ -27,7 +24,7 @@ export async function saveNewProperty(data: ISaveNewProperty) {
     }
   }
 
-  const validatedProperty = propertyDataSchema.safeParse(propertyFormSubmit)
+  const validatedProperty = propertyDataSchema.safeParse(data)
   if (!validatedProperty.success) {
     return {
       error: true,
