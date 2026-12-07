@@ -22,7 +22,9 @@ export const getProperties = async (options?: GetPropertiesOptions) => {
 
   const { minPrice, maxPrice, minBedrooms, status } = options?.filters || {}
 
-  let propertiesQuery = firestore.collection("properties").orderBy("updatedAt", "desc")
+  let propertiesQuery = await firestore
+    .collection("properties")
+    .orderBy("updatedAt", "desc")
 
   if (minPrice !== null && minPrice !== undefined) {
     propertiesQuery = propertiesQuery.where("price", ">=", minPrice)
@@ -51,4 +53,18 @@ export const getProperties = async (options?: GetPropertiesOptions) => {
   } as Property))
 
   return { data: properties, totalPages }
+}
+
+export const getPropertyById = async (propertyId: string) => {
+  const propertySnapshot = await firestore
+    .collection("properties")
+    .doc(propertyId)
+    .get()
+
+  const propertyData = {
+    id: propertySnapshot.id,
+    ...propertySnapshot.data()
+  } as Property
+
+  return propertyData
 }

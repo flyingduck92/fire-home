@@ -1,7 +1,10 @@
+import { Button } from '@/components/ui/button'
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { getProperties } from '@/data/properties'
 import { getPageNumbers } from '@/firebase/server'
+import { PencilIcon } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function PropertiesTable({ page = 1 }: { page?: number }) {
   const currentPage = page
@@ -44,7 +47,13 @@ export default async function PropertiesTable({ page = 1 }: { page?: number }) {
                   <TableCell>{addressLine}</TableCell>
                   <TableCell>{property.price}</TableCell>
                   <TableCell>{property.status}</TableCell>
-                  <TableCell>View/Edit</TableCell>
+                  <TableCell>View/
+                    <Button asChild size="sm" variant="outline">
+                      <Link href={`/admin-dashboard/edit/${property.id}`}>
+                        <PencilIcon />
+                      </Link>
+                    </Button>
+                  </TableCell>
                 </TableRow>
               )
             })}
